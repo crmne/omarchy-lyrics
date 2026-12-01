@@ -9,6 +9,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 
 ShellRoot {
   id: host
@@ -41,9 +42,9 @@ ShellRoot {
     property real barSize: 26
     property bool vertical: false
     property bool foregroundAnimationEnabled: false
-    property color urgent: Color.urgent
-    property color barForeground: Color.bar.text
-    property color foreground: Color.bar.text
+    property color urgent: Commons.Color.urgent
+    property color barForeground: Commons.Color.bar.text
+    property color foreground: Commons.Color.bar.text
     property string fontFamily: Style.font.family
     property var activePopout: null
     property var shell: QtObject { function serviceFor(name) { return service.item } }
@@ -54,7 +55,7 @@ ShellRoot {
   }
   FloatingWindow {
     implicitWidth: 1400; implicitHeight: 26
-    color: Color.bar.background
+    color: Commons.Color.bar.background
     Loader {
       id: widget
       anchors.right: parent.right

@@ -119,7 +119,7 @@ Matching, LRC parsing, and the current-line lookup live in `Model.js` as pure
 functions:
 
 ```bash
-node --test tests/model.test.js tests/artwork.test.js
+node --test tests/*.test.js
 python3 -m unittest discover -s tests
 ```
 

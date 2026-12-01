@@ -3,6 +3,7 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -35,8 +36,8 @@ Item {
   // the helper bounds and cleans every cover before Qt decodes it.
   readonly property string coverSource: root.service ? String(root.service.artSource || "") : ""
 
-  readonly property color foreground: bar ? bar.barForeground : Color.popups.text
-  readonly property color accent: Color.accent
+  readonly property color foreground: bar ? bar.barForeground : Commons.Color.popups.text
+  readonly property color accent: Commons.Color.accent
   readonly property color subtle: Qt.rgba(foreground.r, foreground.g, foreground.b, 0.45)
 
   // Reading preferences outlive the popup, and there is no shell API to write
@@ -279,7 +280,7 @@ Item {
         PanelActionButton {
           iconText: root.expanded ? "\u{F0294}" : "\u{F0293}"
           tooltipText: root.expanded ? "Back to the compact reader" : "Give the lyrics more room"
-          foreground: root.expanded ? Color.accent : root.foreground
+          foreground: root.expanded ? Commons.Color.accent : root.foreground
           onClicked: root.setExpanded(!root.expanded)
         }
       }
@@ -304,7 +305,7 @@ Item {
           anchors.verticalCenter: parent.verticalCenter
           iconText: "\u{F04FE}"
           tooltipText: root.following ? "Following the song" : "Follow the song again"
-          foreground: root.following ? Color.accent : root.foreground
+          foreground: root.following ? Commons.Color.accent : root.foreground
           onClicked: {
             root.following = true
             root.scrollToActive()
@@ -357,7 +358,7 @@ Item {
           tooltipText: root.fontSizeAuto
             ? "Text size follows the panel"
             : "Let the text size follow the panel again"
-          foreground: root.fontSizeAuto ? Color.accent : root.foreground
+          foreground: root.fontSizeAuto ? Commons.Color.accent : root.foreground
           onClicked: root.useAutoFontSize()
         }
 

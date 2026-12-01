@@ -91,7 +91,7 @@ is absent.
 Run both checks documented in the README:
 
 ```sh
-node --test tests/model.test.js
+node --test tests/*.test.js
 python3 -m unittest discover -s tests
 ```
 
