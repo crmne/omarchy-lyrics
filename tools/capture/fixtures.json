@@ -1,0 +1,20 @@
+{
+  "_comment": "Invented artist, song and words, written for the preview. Not a real song.",
+  "player": {
+    "trackTitle": "Paper Lanterns",
+    "trackArtist": "Marisol Vey",
+    "trackAlbum": "Low Tide Atlas",
+    "length": 212,
+    "position": 71.0
+  },
+  "record": {
+    "id": 1,
+    "artist": "Marisol Vey",
+    "track": "Paper Lanterns",
+    "album": "Low Tide Atlas",
+    "duration": 212,
+    "instrumental": false,
+    "synced": "[00:08.00]Paper lanterns on the water\n[00:12.40]drifting out past the harbour light\n[00:16.80]every one a little promise\n[00:21.10]that we wrote and set alight\n[00:25.50]\n[00:27.00]Hold the line, hold the line\n[00:31.20]while the tide pulls the evening in\n[00:35.60]count them out, one by one\n[00:39.90]till the dark lets the glow begin\n[00:44.30]\n[00:46.00]Salt on the glass, chalk on the stair\n[00:50.30]a radio humming a half-remembered air\n[00:54.70]you said the river keeps it all\n[00:59.00]so I let go slow\n[01:03.40]\n[01:05.00]Paper lanterns, paper lanterns\n[01:09.30]carry what we could not say\n[01:13.70]out beyond the breakwater\n[01:18.00]where the morning finds its way\n[01:22.40]\n[01:24.00]Fold the paper, light the wick\n[01:28.30]watch the little fires float\n[01:32.70]every one a word we meant\n[01:37.00]sailing in a paper boat",
+    "plain": "Paper lanterns on the water\ndrifting out past the harbour light\nevery one a little promise\nthat we wrote and set alight\n\nHold the line, hold the line\nwhile the tide pulls the evening in\ncount them out, one by one\ntill the dark lets the glow begin\n\nSalt on the glass, chalk on the stair\na radio humming a half-remembered air\nyou said the river keeps it all\nso I let go slow\n\nPaper lanterns, paper lanterns\ncarry what we could not say\nout beyond the breakwater\nwhere the morning finds its way\n\nFold the paper, light the wick\nwatch the little fires float\nevery one a word we meant\nsailing in a paper boat"
+  }
+}

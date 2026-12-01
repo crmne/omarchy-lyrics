@@ -8,13 +8,12 @@ and no account to make. When the track has synced lyrics, the line being sung is
 highlighted and the panel follows along; click any line to jump the player
 there.
 
-![The lyrics reader, following the sung line](preview.png)
+![The microphone icon in the Omarchy bar with the lyrics reader open beneath it, highlighting the sung line of an invented song](preview.png)
 
-The preview shows the actual reader with an invented song (artist, words and
-cover made up for it) in an isolated capture host, not a live player: the
-compact reader, large, following the sung line, over Omarchy's Ristretto wallpaper.
-`tools/capture/capture.py` rebuilds it, with `tools/capture/preview.py`
-composing the card; the copied service reads no player and looks nothing up.
+The preview shows the actual widget and reader with an invented song (artist,
+words and cover made up for it), on a made-up desktop with a stock theme, not
+a live player. `tools/capture/render-preview.py` rebuilds it from the
+production QML; the copied service reads no player and looks nothing up.
 
 `microphone icon` · `follows the song` · `click a line to seek` · `timing nudge` · `text size`
 
