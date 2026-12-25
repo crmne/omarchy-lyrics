@@ -36,7 +36,9 @@ Item {
   // the helper bounds and cleans every cover before Qt decodes it.
   readonly property string coverSource: root.service ? String(root.service.artSource || "") : ""
 
-  readonly property color foreground: bar ? bar.barForeground : Commons.Color.popups.text
+  // The popup has its own surface: barForeground contrasts with the wallpaper when
+  // the bar is transparent, so it can be unreadable on the card.
+  readonly property color foreground: Commons.Color.popups.text
   readonly property color accent: Commons.Color.accent
   readonly property color subtle: Qt.rgba(foreground.r, foreground.g, foreground.b, 0.45)
 

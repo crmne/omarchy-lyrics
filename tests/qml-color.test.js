@@ -59,3 +59,11 @@ test("QML reads Omarchy's palette only as Commons.Color", () => {
   }
   assert.deepEqual(bare, [], "use Commons.Color with import qs.Commons as Commons")
 })
+
+// On a transparent bar, barForeground is picked to contrast with the wallpaper,
+// which can leave it unreadable on the popup's own background.
+test("the reader takes its text colour from the popup, not the bar", () => {
+  const code = codeOnly(fs.readFileSync(path.join(root, "LyricsView.qml"), "utf8"))
+  assert.doesNotMatch(code, /\bbarForeground\b/)
+  assert.match(code, /property color foreground: Commons\.Color\.popups\.text\b/)
+})
