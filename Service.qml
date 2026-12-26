@@ -4,12 +4,16 @@ import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Services.Mpris
 import "Model.js" as Model
+import "Bridge.js" as Bridge
 
 // Watches MPRIS and keeps the lyrics for the current track loaded, along with
 // which line the song is on. Lives in the service plugin so the lookup happens
 // once per song no matter how many monitors show the bar widget.
 Item {
   id: root
+
+  Component.onCompleted: Bridge.publish(root)
+  Component.onDestruction: Bridge.clear(root)
 
   // One bar widget per monitor, and each owns its own panel. Whether the reader
   // is up is worked out from all of them: one widget closing because another

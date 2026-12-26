@@ -121,7 +121,7 @@ def run(work, wallpaper):
     shutil.copy(TOOLS / "shell.qml", cfg / "shell.qml")
     plugin = work / "plugin"
     plugin.mkdir()
-    for name in ["BarWidget.qml", "LyricsView.qml", "Model.js", "Artwork.qml", "Artwork.js", "bin/artwork"]:
+    for name in ["BarWidget.qml", "LyricsView.qml", "Model.js", "Bridge.js", "Artwork.qml", "Artwork.js", "bin/artwork"]:
         (plugin / name).parent.mkdir(exist_ok=True)
         shutil.copy(ROOT / name, plugin / name)
     (plugin / "Service.qml").write_text(fixture_service((ROOT / "Service.qml").read_text()))

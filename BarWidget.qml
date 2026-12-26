@@ -3,6 +3,7 @@ import Quickshell
 import qs.Commons
 import qs.Ui
 import "Model.js" as Model
+import "Bridge.js" as Bridge
 
 // Bar entry point: a microphone that lights up when the song playing has
 // lyrics, and opens the reader when clicked.
@@ -38,8 +39,13 @@ BarWidget {
   // serviceFor() is a plain call the shell never announces changes to, so a
   // binding on it stays null for good if this widget loads before the service,
   // and the widget stays hidden with nothing in the log. Ask until it answers.
+  // A replacement bar's shell has no lookup and never will: Bridge.js hands
+  // over the running service there.
   function findService() {
-    if (!service && bar && bar.shell) service = bar.shell.serviceFor("crmne.lyrics") || null
+    if (service || !bar) return
+    var direct = bar.shell && typeof bar.shell.serviceFor === "function"
+      ? bar.shell.serviceFor("crmne.lyrics") : null
+    service = direct || Bridge.current()
   }
 
   onBarChanged: findService()
@@ -52,8 +58,8 @@ BarWidget {
     onTriggered: {
       root.findService()
       if (!root.service && ++attempts === 60)
-        console.warn("crmne.lyrics: the shell has no lyrics service for this bar widget. "
-          + "Custom bars do not get one, and without it the widget has nothing to show.")
+        console.warn("crmne.lyrics: the lyrics service has not started, "
+          + "so this bar widget has nothing to show.")
     }
   }
 
